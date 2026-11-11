@@ -1,0 +1,20 @@
+# Normalizar fins de linha: tudo LF no repositório
+* text=auto eol=lf
+
+# Ficheiros que têm de ser sempre LF (correm em Linux / contentores)
+*.sh        text eol=lf
+*.py        text eol=lf
+Makefile    text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+
+# Scripts Windows mantêm CRLF
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+
+# Binários: não mexer
+*.png binary
+*.jpg binary
+*.zip binary

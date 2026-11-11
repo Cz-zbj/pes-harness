@@ -1,0 +1,25 @@
+[project]
+name = "pes-harness"
+version = "0.1.0"
+description = "Harness reutilizável para projetos Python desenvolvidos com apoio de agentes de IA"
+readme = "README.md"
+authors = [
+    { name = "Cristiano Zhou", email = "cristianozhou7@gmail.com" },
+    { name = "Sofia Ye", email = "sofiaye0110@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.29.1",
+]
+
+[project.scripts]
+pes-harness = "pes_harness:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
