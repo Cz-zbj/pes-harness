@@ -56,7 +56,7 @@ def new(
     )
     typer.echo(f"Projeto criado em {pasta_projeto}")
     typer.echo("Próximos passos:")
-    typer.echo(f"   cd {pasta_projeto}")
+    typer.echo(f"    cd {pasta_projeto}")
     typer.echo("    git init")
     typer.echo("    uv sync")
     typer.echo("    uv run pytest")
