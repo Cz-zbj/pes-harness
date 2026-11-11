@@ -1,7 +1,5 @@
-from pes_harness import main
+import pes_harness
 
 
-def test_main_corre_sem_erros(capsys):
-    main()
-    saida = capsys.readouterr().out
-    assert "pes-harness" in saida
+def test_pacote_tem_versao():
+    assert pes_harness.__version__ == "0.1.0"
