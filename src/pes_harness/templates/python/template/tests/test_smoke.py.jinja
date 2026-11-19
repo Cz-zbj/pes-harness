@@ -1,0 +1,4 @@
+from {{ project_slug }} import ola
+
+def test_ola():
+    assert "{{ project_name }}" in ola()

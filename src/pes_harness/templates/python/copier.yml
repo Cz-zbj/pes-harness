@@ -1,0 +1,36 @@
+# Configuração do template
+_subdirectory: template
+_templates_suffix: .jinja
+
+# Perguntas feitas ao criar um projeto
+project_name:
+  type: str
+  help: Nome do projeto (letras minúsculas, números e hífens)
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z][a-z0-9-]*$')) %}
+    Usa apenas letras minúsculas, números e hífens, começando por uma letra.
+    {% endif %}
+
+project_slug:
+  type: str
+  help: Nome do pacote Python
+  default: "{{ project_name | replace('-', '_') }}"
+  when: false
+
+description:
+  type: str
+  help: Descrição curta do projeto
+  default: Projeto Python criado com a pes-harness
+
+author_name:
+  type: str
+  help: Nome do autor
+  default: Autor
+
+python_version:
+  type: str
+  help: Versão do Python
+  default: "3.12"
+  choices:
+    - "3.12"
+    - "3.13"
