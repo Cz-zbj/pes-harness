@@ -1,6 +1,8 @@
-from pathlib import Path 
+from pathlib import Path
+
 from typer.testing import CliRunner
-from pes_harness.cli import app 
+
+from pes_harness.cli import app
 
 runner = CliRunner()
 
