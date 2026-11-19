@@ -6,8 +6,10 @@ from pes_harness.cli import app
 
 runner = CliRunner()
 
+
 def criar(nome: str, destino: Path):
     return runner.invoke(app, ["new", nome, "--destino", str(destino), "--defaults"])
+
 
 def test_version():
     resultado = runner.invoke(app, ["--version"])
@@ -41,4 +43,3 @@ def test_new_falha_se_pasta_existe(tmp_path):
     (tmp_path / "demo").mkdir()
     resultado = criar("demo", tmp_path)
     assert resultado.exit_code == 1
-    
