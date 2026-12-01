@@ -1,0 +1,26 @@
+# Imagem base oficial do Python (Debian, versão reduzida)
+FROM python:{{ python_version }}-slim
+
+# Instalar o uv (versão fixa, para builds reprodutíveis)
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /usr/local/bin/
+
+# Configuração do uv dentro do contentor
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /app
+
+# 1) Só os ficheiros de dependências: esta camada fica em cache
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-install-project
+
+# 2) O resto do código
+COPY . .
+RUN uv sync --locked
+
+# Por omissão, o contentor corre os testes
+CMD ["uv", "run", "pytest"]
+
