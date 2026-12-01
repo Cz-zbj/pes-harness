@@ -16,4 +16,12 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.4",
 ]
+
+[tool.ruff.lint]
+# E = erros de estilo (pycodestyle)
+# F = erros lógicos (pyflakes): imports não usados, variáveis indefinidas
+# I = ordem dos imports (isort)
+# B = padrões que costumam causar bugs (flake8-bugbear)
+select = ["E", "F", "I", "B"]
