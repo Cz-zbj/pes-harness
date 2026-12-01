@@ -31,3 +31,24 @@ correm dentro do contentor, e não diretamente na máquina local.
 ## Autor
 
 {{ author_name }}
+## Primeiros passos
+
+```bash
+uv sync                      # cria o ambiente e o uv.lock
+git add uv.lock
+git commit -m "build: adicionar uv.lock"
+```
+
+O `uv.lock` tem de estar no repositório: o CI usa `uv sync --locked` e falha
+se o lock não existir ou estiver desatualizado.
+
+## Verificações de qualidade
+
+```bash
+uv run ruff check .          # análise estática
+uv run ruff format .         # formatar o código
+uv run pytest                # testes
+```
+
+O CI (`.github/workflows/ci.yml`) corre as mesmas verificações em cada push
+para o `main` e em cada Pull Request.
