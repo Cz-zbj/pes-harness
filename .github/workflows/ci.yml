@@ -28,3 +28,32 @@ jobs:
 
       - name: Testes (pytest)
         run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: qualidade
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar a pes-harness
+        run: uv sync --locked
+
+      - name: Gerar um projeto de exemplo
+        run: uv run pes-harness new demo --destino /tmp --defaults
+
+      - name: Criar o uv.lock do projeto gerado
+        working-directory: /tmp/demo
+        run: uv lock
+
+      - name: Construir a imagem Docker
+        working-directory: /tmp/demo
+        run: docker build -t demo .
+
+      - name: Correr os testes dentro do contentor
+        run: docker run --rm demo
