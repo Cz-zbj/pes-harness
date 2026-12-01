@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -37,6 +38,19 @@ def test_new_substitui_nome(tmp_path):
     pyproject = (projeto / "pyproject.toml").read_text(encoding="utf-8")
     assert 'name = "meu-projeto"' in pyproject
     assert (projeto / "src" / "meu_projeto" / "__init__.py").is_file()
+
+
+def test_new_inclui_sandbox(tmp_path):
+    criar("demo", tmp_path)
+    projeto = tmp_path / "demo"
+
+    dockerfile = (projeto / "Dockerfile").read_text(encoding="utf-8")
+    assert "FROM python:3.12-slim" in dockerfile
+    assert (projeto / ".dockerignore").is_file()
+
+    devcontainer_path = projeto / ".devcontainer" / "devcontainer.json"
+    devcontainer = json.loads(devcontainer_path.read_text(encoding="utf-8"))
+    assert devcontainer["name"] == "demo"
 
 
 def test_new_falha_se_pasta_existe(tmp_path):

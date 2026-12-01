@@ -4,12 +4,29 @@
 
 > Projeto criado com a [pes-harness](https://github.com/Cz-zbj/pes-harness).
 
-## Desenvolvimento
+## Desenvolvimento local
 
 ```bash
 uv sync
 uv run pytest
 ```
+
+## Ambiente isolado (Docker)
+
+Requer Docker. O ficheiro `uv.lock` tem de existir (é criado por `uv sync` ou `uv lock`).
+
+```bash
+docker build -t {{ project_name }} .
+docker run --rm {{ project_name }}
+```
+
+O segundo comando corre os testes dentro do contentor.
+
+## Dev Container (VS Code / GitHub Codespaces)
+
+Abrir a pasta no VS Code e escolher **Reopen in Container**
+(extensão *Dev Containers*). O terminal, o Python e o agente de IA
+correm dentro do contentor, e não diretamente na máquina local.
 
 ## Autor
 
