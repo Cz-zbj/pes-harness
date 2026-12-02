@@ -1,0 +1,43 @@
+# AGENTS.md — instruções para agentes de IA
+
+Este ficheiro descreve como trabalhar no projeto **{{ project_name }}**.
+É lido automaticamente por agentes de desenvolvimento
+(Claude Code, Codex, Cursor, OpenCode, ...).
+
+## Sobre o projeto
+
+{{ description }}
+
+- Linguagem: Python {{ python_version }}
+- Gestor de dependências e ambientes: uv
+- Código em `src/{{ project_slug }}/`, testes em `tests/`
+
+## Comandos
+
+| Objetivo | Comando |
+| --- | --- |
+| Instalar dependências | `uv sync` |
+| Correr os testes | `uv run pytest` |
+| Formatar o código | `uv run ruff format .` |
+| Análise estática | `uv run ruff check .` |
+| Adicionar dependência | `uv add <pacote>` (desenvolvimento: `uv add --dev <pacote>`) |
+
+## Regras
+
+1. Antes de terminar uma tarefa, corre sempre `uv run ruff format .`,
+   `uv run ruff check .` e `uv run pytest`. Só dês a tarefa por concluída
+   se os três passarem.
+2. Qualquer funcionalidade nova ou correção de erro tem de ter testes em `tests/`.
+3. Nunca uses `pip install`. Usa sempre `uv add`, para o `uv.lock` ficar atualizado.
+4. Não edites à mão o `uv.lock` nem o `.copier-answers.yml`.
+5. Nunca faças commit nem push diretamente para `main`. Trabalha num branch
+   (`feat/...`, `fix/...`) e abre um Pull Request para revisão humana.
+6. Mensagens de commit seguem Conventional Commits:
+   `feat: ...`, `fix: ...`, `test: ...`, `docs: ...`, `chore: ...`.
+7. Nunca escrevas segredos (palavras-passe, tokens, chaves de API) no código.
+   Usa um ficheiro `.env`, que está no `.gitignore`.
+
+## Ambiente isolado
+
+Sempre que possível, trabalha dentro do Dev Container (`.devcontainer/`)
+ou do contentor Docker, e não diretamente na máquina do programador.
