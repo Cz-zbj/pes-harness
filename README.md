@@ -9,6 +9,13 @@ instruções para agentes.
 
 > Projeto da unidade curricular Prática de Engenharia de Software (FCUL, 2026/27).
 
+## Autores
+
+| Nome | Número |
+| --- | --- |
+| Cristiano Zhou | fc65681 |
+| Sofia Ye | fc65637 |
+
 ## Requisitos
 
 - [uv](https://docs.astral.sh/uv/) — instala e gere o Python automaticamente
@@ -70,6 +77,9 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+Seguimos GitHub Flow: cada funcionalidade foi desenvolvida num branch e
+integrada por Pull Request com revisão e CI. Os branches foram apagados
+depois do merge; o seu histórico está preservado nos merge commits do `main`.
 Regras de contribuição em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentação
@@ -78,8 +88,3 @@ Regras de contribuição em [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Limitações](docs/limitacoes.md)
 - [Decisões técnicas (ADR)](docs/adr/)
 - [Instruções para agentes](AGENTS.md)
-
-## Autores
-
-- Cristiano Zhou
-- Sofia Ye
